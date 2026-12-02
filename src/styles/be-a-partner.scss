@@ -241,6 +241,17 @@
   box-shadow: 0 0 0 2px var(--accent);
 }
 
+/* Pack épuisé : grisé + bandeau en travers (même style que les options) */
+.sp-pack-soldout {
+  overflow: hidden;
+  border-color: rgba(232, 93, 78, 0.4);
+}
+
+.sp-pack-soldout > :not(.sp-soldout-ribbon) {
+  opacity: 0.45;
+  filter: grayscale(0.6);
+}
+
 .sp-pack-flag {
   position: absolute;
   top: -12px;

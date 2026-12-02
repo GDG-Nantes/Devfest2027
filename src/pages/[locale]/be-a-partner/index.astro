@@ -84,6 +84,7 @@ type Pack = {
   featured?: boolean;
   flag?: string;
   stock?: string;
+  soldOut?: string;
   features: string[];
 };
 
@@ -94,7 +95,7 @@ const packs: Pack[] = [
     price: '11 000 €',
     featured: true,
     flag: tr('Le plus complet', 'Most complete'),
-    stock: tr('Plus que 2 restants', 'Only 2 left'),
+    soldOut: tr('Match terminé', 'Sold out'),
     features: [
       tr('Stand XL : 18 m²', 'XL booth: 18 m²'),
       tr('Moquette + prise électrique', 'Carpet + power socket'),
@@ -109,6 +110,7 @@ const packs: Pack[] = [
     name: 'Gold',
     accent: 'var(--gold)',
     price: '7 000 €',
+    stock: tr('Plus qu’1 restant', 'Only 1 left'),
     features: [
       tr('Stand L : 12 m²', 'L booth: 12 m²'),
       tr('Moquette + prise électrique', 'Carpet + power socket'),
@@ -122,6 +124,7 @@ const packs: Pack[] = [
     name: 'Silver',
     accent: 'var(--silver)',
     price: '4 000 €',
+    soldOut: tr('Match terminé', 'Sold out'),
     features: [
       tr('Stand M : 9 m²', 'M booth: 9 m²'),
       tr('Moquette + prise électrique', 'Carpet + power socket'),
@@ -309,8 +312,19 @@ const title = tr('Devenir partenaire', 'Become a partner');
         </p>
         <div class="sp-packs">
           {packs.map((p) => (
-            <div class:list={['sp-pack', { featured: p.featured }]} style={`--accent:${p.accent}`}>
-              {p.flag && <span class="sp-pack-flag">{p.flag}</span>}
+            <div
+              class:list={['sp-pack', { featured: p.featured && !p.soldOut, 'sp-pack-soldout': p.soldOut }]}
+              style={`--accent:${p.accent}`}
+            >
+              {p.flag && !p.soldOut && <span class="sp-pack-flag">{p.flag}</span>}
+              {p.soldOut && (
+                <span
+                  class="sp-soldout-ribbon"
+                  style={`--ribbon-fs:${Math.min(0.82, 10.4 / p.soldOut.length).toFixed(3)}rem`}
+                >
+                  {p.soldOut}
+                </span>
+              )}
               <h3>{p.name}</h3>
               {p.stock && <span class="sp-pack-stock">🔥 {p.stock}</span>}
               <div class="sp-price">
