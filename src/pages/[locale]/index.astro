@@ -5,6 +5,7 @@ import { getLocaleFromParams } from '@/i18n/i18n';
 import i18nConfig from '@/i18n/i18nConfig';
 import HomeJumbo from '@/components/react/HomeJumbo';
 import InteractiveMap from '@/components/react/InteractiveMap';
+import PartnersGrid from '@/components/astro/PartnersGrid.astro';
 import '@/styles/jumbo.scss';
 import '@/styles/home.scss';
 import { getUiSvgIcon } from '@/components/icons/flat-icons';
@@ -20,6 +21,7 @@ const tTickets = await getTranslation(locale, 'pages.home.tickets');
 const tPhotos = await getTranslation(locale, 'pages.home.photos');
 const tMap = await getTranslation(locale, 'pages.attending.map');
 const tArenaPlan = await getTranslation(locale, 'pages.attending.plan');
+const tPartners = await getTranslation(locale, 'pages.partners');
 
 // Photo album
 const photos = [
@@ -154,6 +156,17 @@ const photos = [
       description={tMap('description')}
       locale={locale}
   />
+
+  <!-- Platinium Partners -->
+  <div class="section platinium-partners-section">
+    <h2>{tPartners('platinium-partners')}</h2>
+    <PartnersGrid type="Platinium" />
+    <div class="partners-see-all">
+      <a href={`/${locale}/partners`} class="btn btn-primary" data-umami-event="see-all-partners">
+        {tPartners('see-all')}
+      </a>
+    </div>
+  </div>
 
   <!-- Photos -->
   <div class="section full-width">
@@ -301,6 +314,14 @@ const photos = [
     width: 100%;
     height: auto;
   }
+  .platinium-partners-section {
+    margin: 2rem auto;
+  }
+  .partners-see-all {
+    text-align: center;
+    margin-top: 32px;
+  }
+
   .photos-grid {
     display: grid;
     gap: 8px;

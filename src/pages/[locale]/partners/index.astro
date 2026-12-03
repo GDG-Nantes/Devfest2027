@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PartnersGrid from '@/components/astro/PartnersGrid.astro';
+import { getTranslation, getLocaleFromParams } from '@/i18n/i18n';
+import i18nConfig from '@/i18n/i18nConfig';
+import { partnersByTypes, type PartnerType } from '@/types/partner';
+
+export function getStaticPaths() {
+  return i18nConfig.locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = getLocaleFromParams(Astro.params);
+const t = await getTranslation(locale, 'pages.partners');
+
+const types = (Object.keys(partnersByTypes) as PartnerType[]).filter((type) =>
+  partnersByTypes[type].some((partner) => !partner.hidden)
+);
+---
+
+<BaseLayout locale={locale} title={`${t('partners')} - Devfest Nantes`}>
+  <div class='partners-page'>
+    <h1>{t('partners')}</h1>
+    {types.map((type) => (
+      <div class='partner-section'>
+        <h2>{t(type.toLowerCase())}</h2>
+        <PartnersGrid type={type} />
+      </div>
+    ))}
+  </div>
+</BaseLayout>

@@ -91,9 +91,12 @@
       "platinium-partners": "Platinium partners",
       "platinium": "Platinium",
       "gold": "Gold",
+      "silver": "Silver",
+      "after": "After party",
       "virtual": "Virtual",
       "velotypie": "Velotype",
-      "partners": "Our partners"
+      "partners": "Our partners",
+      "see-all": "See all our partners"
     },
     "speakers": {
       "name": "Speakers"

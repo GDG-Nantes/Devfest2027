@@ -2,6 +2,8 @@
   padding: 20px;
   max-width: 1200px;
   margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .partner-section {
@@ -13,38 +15,67 @@
   }
 }
 
+// Logos are normalised 600x300 transparent PNGs (2:1) with a balanced visual
+// weight baked in, so every tile only needs a width per tier.
 .partners-grid {
+  --logo-width: 180px;
+  --gap: 32px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 40px;
   flex-wrap: wrap;
+  gap: 16px var(--gap);
+
+  &.tier-pxl {
+    --logo-width: 420px;
+  }
+
+  &.tier-platinium {
+    --logo-width: 260px;
+  }
+
+  &.tier-gold,
+  &.tier-after {
+    --logo-width: 220px;
+  }
+
+  @media (max-width: 600px) {
+    --gap: 16px;
+    --logo-width: calc((100% - 2 * var(--gap)) / 3);
+
+    &.tier-pxl {
+      --logo-width: 100%;
+    }
+
+    &.tier-platinium,
+    &.tier-gold,
+    &.tier-after {
+      --logo-width: calc((100% - var(--gap)) / 2);
+    }
+  }
 }
 
 .partner-link {
   display: block;
-  width: 100%;
-}
+  width: var(--logo-width);
+  max-width: 100%;
+  aspect-ratio: 2 / 1;
+  transition: transform 0.3s ease;
 
-.image-container {
-  position: relative;
-  padding-top: 56.25%;
-  overflow: hidden;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  &:hover,
+  &:focus-visible {
+    transform: scale(1.08);
+  }
 
-  &:hover {
-    transform: scale(1.1);
-    cursor: pointer;
-    box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+  &:focus-visible {
+    outline: 2px solid var(--tertiary);
+    outline-offset: 4px;
   }
 }
 
 .partner-logo {
-  position: absolute;
-  top: 0;
-  left: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
