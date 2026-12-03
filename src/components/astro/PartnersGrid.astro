@@ -1,0 +1,35 @@
+---
+import { partnersByTypes, type PartnerType } from '@/types/partner';
+import { shuffleArray } from '@/helpers/array';
+import '@/styles/partners.scss';
+
+interface Props {
+  type: PartnerType;
+}
+
+const { type } = Astro.props;
+const partners = shuffleArray(partnersByTypes[type].filter((p) => !p.hidden));
+---
+
+<div class={`partners-grid tier-${type.toLowerCase()}`}>
+  {partners.map((partner) => (
+    <a
+      href={partner.website}
+      target='_blank'
+      rel='noopener noreferrer'
+      class='partner-link'
+      title={partner.title}
+      data-umami-event='partner-link'
+      data-umami-event-partner={partner.id}
+    >
+      <img
+        class='partner-logo'
+        alt={partner.title}
+        src={`/images/partners/${partner.image}`}
+        width='600'
+        height='300'
+        loading='lazy'
+      />
+    </a>
+  ))}
+</div>

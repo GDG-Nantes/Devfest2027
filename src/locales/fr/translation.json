@@ -91,9 +91,12 @@
       "platinium-partners": "Nos Partenaires Platinium",
       "platinium": "Platinium",
       "gold": "Gold",
-      "virtual": "Virtual",
-      "velotypie": "velotypie",
-      "partners": "Nos partenaires"
+      "silver": "Silver",
+      "after": "After",
+      "virtual": "Virtuel",
+      "velotypie": "Vélotypie",
+      "partners": "Nos partenaires",
+      "see-all": "Voir tous nos partenaires"
     },
     "blog": {
       "name": "Blog",

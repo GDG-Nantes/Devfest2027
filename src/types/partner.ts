@@ -12,7 +12,9 @@ export type PartnerType =
   | 'PXL'
   | 'Platinium'
   | 'Gold'
-  | 'Virtual'
-  | 'Velotypie';
+  | 'Silver'
+  | 'After'
+  | 'Velotypie'
+  | 'Virtual';
 
 export const partnersByTypes: Record<PartnerType, Partner[]> = Partners;
